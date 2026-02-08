@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Mohit ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  font-family:Poppins, sans-serif;
+  background:linear-gradient(135deg,#fff0f5,#ffe4ec);
+  height:100vh;
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.container{
+  text-align:center;
+  background:white;
+  padding:50px 40px;
+  border-radius:20px;
+  box-shadow:0 10px 40px rgba(0,0,0,0.15);
+  width:90%;
+  max-width:420px;
+  animation:fadeIn 1.5s ease;
+}
+
+h1{
+  font-family:'Playfair Display', serif;
+  color:#d63384;
+  margin-bottom:15px;
+}
+
+h2{
+  font-weight:400;
+  color:#444;
+  margin-bottom:25px;
+}
+
+button{
+  padding:12px 28px;
+  border:none;
+  border-radius:30px;
+  font-size:16px;
+  cursor:pointer;
+  margin:8px;
+  transition:0.3s;
+}
+
+.yes{background:#d63384;color:white}
+.yes:hover{background:#b0256b;transform:scale(1.05)}
+
+.no{background:#444;color:white}
+.no:hover{background:#222}
+
+.next{background:#ff4da6;color:white}
+.next:hover{background:#d63384}
+
+.page{display:none}
+.active{display:block}
+
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* Floating hearts */
+.heart{
+  position:absolute;
+  color:#ff4da6;
+  font-size:20px;
+  animation:float 6s linear infinite;
+}
+
+@keyframes float{
+  from{transform:translateY(100vh);opacity:1}
+  to{transform:translateY(-10vh);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- PAGE 1 -->
+<div id="page1" class="page active">
+  <h1>Happy Propose Day Mohit ❤️</h1>
+  <h2>From Kritika 💕</h2>
+  <button class="next" onclick="showPage(2)">Open My Heart 💌</button>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="page">
+  <h1>Mohit ❤️</h1>
+  <h2>Will You Be My Valentine?</h2>
+  <button class="yes" onclick="answer('YES')">Yes My Love 💖</button>
+  <button class="no" onclick="answer('NO')">No 😤</button>
+</div>
+
+<!-- PAGE 3 YES -->
+<div id="page3" class="page">
+  <h1>Yayyyy Mohit 🥳❤️</h1>
+  <h2>I Love You Forever 💕</h2>
+  <h2>Celebration Time 🎉</h2>
+</div>
+
+<!-- PAGE 4 NO -->
+<div id="page4" class="page">
+  <h1>Okay Mohit 😤</h1>
+  <h2>Bye... Blocking You 🚫😂</h2>
+</div>
+
+</div>
+
+<!-- Romantic Music (optional) -->
+<audio autoplay loop>
+  <source src="https://www2.cs.uic.edu/~i101/SoundFiles/StarWars60.wav" type="audio/wav">
+</audio>
+
+<script>
+function showPage(num){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page'+num).classList.add('active');
+}
+
+function answer(choice){
+
+  /* EMAIL NOTIFICATION (replace with your Formspree link) */
+  fetch("https://formspree.io/f/xwkgyvvl",{
+    method:"POST",
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({message:"Mohit selected: "+choice})
+  });
+
+  if(choice==="YES"){
+    showPage(3);
+    confetti();
+  }else{
+    showPage(4);
+  }
+}
+
+/* Floating hearts */
+setInterval(()=>{
+  let heart=document.createElement("div");
+  heart.className="heart";
+  heart.innerHTML="❤";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.fontSize=(15+Math.random()*20)+"px";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),6000);
+},500);
+
+/* Confetti */
+function confetti(){
+  for(let i=0;i<120;i++){
+    let c=document.createElement("div");
+    c.style.position="absolute";
+    c.style.width="6px";
+    c.style.height="6px";
+    c.style.background="hsl("+Math.random()*360+"deg,70%,60%)";
+    c.style.left=Math.random()*100+"vw";
+    c.style.top="-10px";
+    c.style.opacity=0.8;
+    c.style.transition="3s linear";
+    document.body.appendChild(c);
+    setTimeout(()=>{
+      c.style.top="100vh";
+      c.style.transform="rotate(720deg)";
+    },10);
+    setTimeout(()=>c.remove(),3000);
+  }
+}
+</script>
+
+</body>
+</html>
